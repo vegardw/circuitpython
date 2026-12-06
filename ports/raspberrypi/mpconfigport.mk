@@ -77,11 +77,15 @@ endif
 ifeq ($(CHIP_VARIANT),RP2350)
 # RP2350 has PSRAM that is not DMA-capable
 CIRCUITPY_ALL_MEMORY_DMA_CAPABLE = 0
+CIRCUITPY_INTERNAL_MEMORY ?= 1
 
 # Default PICODVI on because it doesn't require much code in RAM to talk to HSTX.
 CIRCUITPY_PICODVI ?= 1
 # Audio over the DVI cable. Boards without a DVI connector may turn it off.
 CIRCUITPY_PICODVI_AUDIOOUT ?= $(call enable-if-all,$(CIRCUITPY_PICODVI) $(CIRCUITPY_AUDIOCORE))
+
+# The 2D game engine fits on every RP2350 board.
+CIRCUITPY_PICOGAME ?= 1
 
 # delay in ms before calling cyw43_arch_init_with_country
 CIRCUITPY_CYW43_INIT_DELAY ?= 0
