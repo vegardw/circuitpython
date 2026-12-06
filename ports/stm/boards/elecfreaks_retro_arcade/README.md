@@ -25,7 +25,8 @@ this board definition, which is open upstream as draft
   [board support](https://github.com/python-ugame/circuitpython-stage/pull/21) in
   `python-ugame/circuitpython-stage`, pinned by the submodule. Stage uses 2× scaling by
   default (160×120); pass `scale=1` to `stage.Stage` for native 320×240.
-- Picogame is also enabled, using the generic parallel-display backend. Both engines
+- Picogame is also enabled, using the generic parallel-display backend, with `picogame3d`
+  for perspective and 3D drawing (Mode 7 floors, roads, raycasting). Both engines
   are available; Stage games and the `ugame` adapter remain supported. Picogame uses
   more heap for pixel buffers: an 8-row strip buffer is a useful starting point on this board.
 - 18 of picogame's Python helper modules are frozen into the firmware, so games can use them
@@ -93,21 +94,23 @@ copy a MakeCode `.uf2` to `ARCADE-F4` the same way; that replaces CircuitPython 
 
 ## Verification and licence
 
-The branch is Adafruit `main` (last merged at `7d4ca58b48`) plus this board definition, with
-Stage pinned at `11db3fbb52`. With the frozen picogame helpers, the build leaves about 35 KiB of
-firmware flash free; pixel and audio buffers additionally use heap.
+The branch is Adafruit `main` (last merged at `e1562859fc`) plus this board definition, with
+Stage pinned at `11db3fbb52`. With the frozen picogame helpers and `picogame3d`, the build leaves
+about 31 KiB of firmware flash free; pixel and audio buffers additionally use heap.
 
-Tested on the device on 2026-11-19, with `main` at `d6be0e7b39` and the same board and display
-code: boot, USB REPL and CIRCUITPY storage, resets and both ways into the bootloader, the display bus and the
-display's colours and orientation, rendering in both Stage and Picogame, I2C and ADC, all buttons,
-vibration and PWM tones. Flash readbacks in earlier runs showed the original bootloader
-unchanged. With the frozen helpers:
+Tested on the device on 2026-12-06 with the current board code, on `main` at `97af434d36`; this
+branch builds the same firmware apart from the version string: boot, USB REPL, the display as the
+primary display (also after a soft reload), USB HID, all buttons, the accelerometer, light
+sensor, battery sense, vibration and a PWM tone, and picogame rendering, including a Mode 7 floor
+through `picogame3d`. Tested on 2026-11-19, with `main` at `d6be0e7b39` and the board's earlier
+display set-up: CIRCUITPY storage, resets and both ways into the bootloader, the display's
+colours and orientation, and rendering in both Stage and Picogame. Flash readbacks in earlier
+runs showed the original bootloader unchanged. With the frozen helpers:
 boot, a picogame game (Picotris) using only the frozen modules, with sound effects, and tilt
 steering in all four directions. The board's button profile and `retro_arcade` tilt preset, new
 in picogame-libs 0.3.4, were tested on the device before that release: all seven buttons with no
 `settings.toml` line, tilt in all four directions, and a picogame game played with both. Audio
-playback beyond those sound effects hasn't been validated. The merge of `main` at `7d4ca58b48`,
-which brings two STM RTC fixes, has been built but not yet run on the device.
+playback beyond those sound effects hasn't been validated.
 
 The firmware's primary licence is MIT; see the repository's [LICENSE](../../../../LICENSE)
 and individual file notices for upstream and third-party terms.
