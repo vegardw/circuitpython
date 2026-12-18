@@ -9,12 +9,12 @@ An independent CircuitPython port for the
 [ELECFREAKS Retro Arcade](https://wiki.elecfreaks.com/en/retroarcade/) handheld, using its
 STM32F412RET6 and 320×240 ILI9341 display.
 
-Most of the port is already in CircuitPython's `main`: the STM32F412Rx MCU variant
+Most of the port is already in CircuitPython 11.0.0: the STM32F412Rx MCU variant
 ([#11896](https://github.com/adafruit/circuitpython/pull/11896)), support for the stock
 [uf2-stm32f bootloader](https://github.com/mmoskal/uf2-stm32f)
 ([#11903](https://github.com/adafruit/circuitpython/pull/11903)) and the FSMC parallel display
-bus ([#11908](https://github.com/adafruit/circuitpython/pull/11908)). This branch is `main` plus
-this board definition, which is open upstream as draft
+bus ([#11908](https://github.com/adafruit/circuitpython/pull/11908)). This branch is the 11.0.0
+release plus this board definition, which is open upstream as draft
 [#11915](https://github.com/adafruit/circuitpython/pull/11915) while it waits for a USB allocation.
 
 ## Current scope
@@ -94,23 +94,23 @@ copy a MakeCode `.uf2` to `ARCADE-F4` the same way; that replaces CircuitPython 
 
 ## Verification and licence
 
-The branch is Adafruit `main` (last merged at `e1562859fc`) plus this board definition, with
+The branch is CircuitPython 11.0.0 (`490c2d0460`) plus this board definition, with
 Stage pinned at `11db3fbb52`. With the frozen picogame helpers and `picogame3d`, the build leaves
 about 31 KiB of firmware flash free; pixel and audio buffers additionally use heap.
 
-Tested on the device on 2026-12-06 with the current board code, on `main` at `97af434d36`; this
-branch builds the same firmware apart from the version string: boot, USB REPL, the display as the
-primary display (also after a soft reload), USB HID, all buttons, the accelerometer, light
-sensor, battery sense, vibration and a PWM tone, and picogame rendering, including a Mode 7 floor
-through `picogame3d`. Tested on 2026-11-19, with `main` at `d6be0e7b39` and the board's earlier
-display set-up: CIRCUITPY storage, resets and both ways into the bootloader, the display's
-colours and orientation, and rendering in both Stage and Picogame. Flash readbacks in earlier
-runs showed the original bootloader unchanged. With the frozen helpers:
-boot, a picogame game (Picotris) using only the frozen modules, with sound effects, and tilt
-steering in all four directions. The board's button profile and `retro_arcade` tilt preset, new
-in picogame-libs 0.3.4, were tested on the device before that release: all seven buttons with no
-`settings.toml` line, tilt in all four directions, and a picogame game played with both. Audio
-playback beyond those sound effects hasn't been validated.
+Tested on the device on 2026-12-06 with the current board code, on `main` at `97af434d36`,
+before the 11.0.0 release; the 11.0.0 build itself hasn't been run on the device yet. Tested
+then: boot, USB REPL, the display as the primary display (also after a soft reload), USB HID,
+all buttons, the accelerometer, light sensor, battery sense, vibration and a PWM tone, and
+picogame rendering, including a Mode 7 floor through `picogame3d`. Tested on 2026-11-19, with
+`main` at `d6be0e7b39` and the board's earlier display set-up: CIRCUITPY storage, resets and
+both ways into the bootloader, the display's colours and orientation, and rendering in both
+Stage and Picogame. Flash readbacks in earlier runs showed the original bootloader unchanged.
+With the frozen helpers: boot, a picogame game (Picotris) using only the frozen modules, with
+sound effects, and tilt steering in all four directions. The board's button profile and
+`retro_arcade` tilt preset, new in picogame-libs 0.3.4, were tested on the device before that
+release: all seven buttons with no `settings.toml` line, tilt in all four directions, and a
+picogame game played with both. Audio playback beyond those sound effects hasn't been validated.
 
 The firmware's primary licence is MIT; see the repository's [LICENSE](../../../../LICENSE)
 and individual file notices for upstream and third-party terms.
